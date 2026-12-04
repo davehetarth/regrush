@@ -7,6 +7,10 @@ import (
 	"fmt"
 	"log"
 	"net/http"
+	"strings"
+	"time"
+
+	"github.com/prometheus/client_golang/prometheus/promhttp"
 )
 
 // Matches the interface agreed with the waiting room.
@@ -23,19 +27,56 @@ type registerResponse struct {
 }
 
 func main() {
+	mode := flag.String("mode", "inventory", "inventory (a shard) | router (forwards to shards)")
 	port := flag.Int("port", 8081, "port to listen on")
+
+	// Shard flags
 	strategy := flag.String("strategy", "lock", "concurrency strategy: lock | occ")
-	numCourses := flag.Int("courses", 100, "number of course sections (IDs C000, C001, ...)")
+	numCourses := flag.Int("courses", 100, "total course sections across all shards (C000, C001, ...)")
 	capacity := flag.Int("capacity", 30, "seats per section")
 	maxAttempts := flag.Int("occ-max-attempts", 10, "OCC: compare-and-swap attempts before RETRY")
+	shardID := flag.Int("shard-id", 0, "this shard's ID, from 0 to num-shards-1")
+	numShards := flag.Int("num-shards", 1, "total number of shards")
+
+	// Router flags
+	shardURLs := flag.String("shard-urls", "", "router: comma-separated shard URLs, in shard-id order")
 	flag.Parse()
 
-	inv, err := NewInventory(*strategy, *numCourses, *capacity, *maxAttempts)
-	if err != nil {
-		log.Fatal(err)
+	mux := http.NewServeMux()
+	mux.Handle("/metrics", promhttp.Handler())
+	mux.HandleFunc("/healthz", func(w http.ResponseWriter, r *http.Request) {
+		w.WriteHeader(http.StatusOK)
+	})
+
+	switch *mode {
+	case "inventory":
+		inv, err := NewInventory(*strategy, *numCourses, *capacity, *maxAttempts, *shardID, *numShards)
+		if err != nil {
+			log.Fatal(err)
+		}
+		inventoryRoutes(mux, inv)
+		log.Printf("shard %d/%d on :%d (strategy=%s, %d courses owned, capacity=%d)",
+			*shardID, *numShards, *port, *strategy, len(inv.courses), *capacity)
+	case "router":
+		var urls []string
+		for _, u := range strings.Split(*shardURLs, ",") {
+			if u = strings.TrimRight(strings.TrimSpace(u), "/"); u != "" {
+				urls = append(urls, u)
+			}
+		}
+		if len(urls) == 0 {
+			log.Fatal("router needs -shard-urls")
+		}
+		NewRouter(urls).routes(mux)
+		log.Printf("router on :%d forwarding to %d shards: %v", *port, len(urls), urls)
+	default:
+		log.Fatalf("unknown mode %q", *mode)
 	}
 
-	mux := http.NewServeMux()
+	log.Fatal(http.ListenAndServe(fmt.Sprintf(":%d", *port), mux))
+}
+
+func inventoryRoutes(mux *http.ServeMux, inv *Inventory) {
 	mux.HandleFunc("/register", registerHandler(inv))
 	mux.HandleFunc("/audit", func(w http.ResponseWriter, r *http.Request) {
 		writeJSON(w, http.StatusOK, inv.Audit())
@@ -51,14 +92,6 @@ func main() {
 		inv.Reset()
 		writeJSON(w, http.StatusOK, map[string]string{"status": "reset"})
 	})
-	mux.HandleFunc("/healthz", func(w http.ResponseWriter, r *http.Request) {
-		w.WriteHeader(http.StatusOK)
-	})
-
-	addr := fmt.Sprintf(":%d", *port)
-	log.Printf("inventory listening on %s (strategy=%s, courses=%d, capacity=%d)",
-		addr, *strategy, *numCourses, *capacity)
-	log.Fatal(http.ListenAndServe(addr, mux))
 }
 
 func registerHandler(inv *Inventory) http.HandlerFunc {
@@ -78,11 +111,14 @@ func registerHandler(inv *Inventory) http.HandlerFunc {
 			return
 		}
 
+		start := time.Now()
 		status, err := inv.Register(req.CourseID, req.RequestID)
 		if errors.Is(err, ErrUnknownCourse) {
-			writeJSON(w, http.StatusNotFound, map[string]string{"error": "unknown course_id"})
+			writeJSON(w, http.StatusNotFound, map[string]string{"error": "unknown course_id for this shard"})
 			return
 		}
+		registerDuration.WithLabelValues(inv.strategy).Observe(time.Since(start).Seconds())
+		registerTotal.WithLabelValues(inv.strategy, string(status)).Inc()
 		writeJSON(w, http.StatusOK, registerResponse{Status: status, RequestID: req.RequestID})
 	}
 }

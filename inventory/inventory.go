@@ -3,6 +3,7 @@ package main
 import (
 	"errors"
 	"fmt"
+	"strconv"
 	"sync"
 	"sync/atomic"
 )
@@ -16,6 +17,20 @@ const (
 )
 
 var ErrUnknownCourse = errors.New("unknown course")
+
+// Course IDs are C000, C001, ... The number decides which shard owns it.
+func courseName(i int) string { return fmt.Sprintf("C%03d", i) }
+
+func courseIndex(id string) (int, error) {
+	if len(id) < 2 || id[0] != 'C' {
+		return 0, ErrUnknownCourse
+	}
+	n, err := strconv.Atoi(id[1:])
+	if err != nil || n < 0 {
+		return 0, ErrUnknownCourse
+	}
+	return n, nil
+}
 
 // Course holds the seat state for one section. Only the fields for the
 // active strategy are used.
@@ -50,20 +65,28 @@ type Inventory struct {
 	requests, successes, fulls, retries, duplicates, attempts atomic.Int64
 }
 
-func NewInventory(strategy string, numCourses, capacity, maxAttempts int) (*Inventory, error) {
+// NewInventory creates the courses this shard owns: course i belongs to
+// shard i % numShards. With numShards = 1, one instance owns every course.
+func NewInventory(strategy string, numCourses, capacity, maxAttempts, shardID, numShards int) (*Inventory, error) {
 	if strategy != "lock" && strategy != "occ" {
 		return nil, fmt.Errorf("unknown strategy %q (want lock or occ)", strategy)
 	}
 	if numCourses <= 0 || capacity <= 0 || maxAttempts <= 0 {
 		return nil, errors.New("courses, capacity and occ-max-attempts must be positive")
 	}
+	if numShards <= 0 || shardID < 0 || shardID >= numShards {
+		return nil, fmt.Errorf("shard-id must be in [0, %d)", numShards)
+	}
 	inv := &Inventory{
 		strategy:    strategy,
 		maxAttempts: maxAttempts,
-		courses:     make(map[string]*Course, numCourses),
+		courses:     make(map[string]*Course),
 	}
 	for i := 0; i < numCourses; i++ {
-		c := &Course{ID: fmt.Sprintf("C%03d", i), Capacity: capacity}
+		if i%numShards != shardID {
+			continue
+		}
+		c := &Course{ID: courseName(i), Capacity: capacity}
 		inv.courses[c.ID] = c
 		inv.order = append(inv.order, c)
 	}
@@ -102,6 +125,9 @@ func (inv *Inventory) Register(courseID, requestID string) (Status, error) {
 		status, tries = c.claimOptimistic(inv.maxAttempts)
 	}
 	inv.attempts.Add(int64(tries))
+	if tries > 1 {
+		occConflicts.Add(float64(tries - 1))
+	}
 
 	switch status {
 	case StatusSuccess:
