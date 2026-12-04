@@ -1,0 +1,8 @@
+.DS_Store
+*.exe
+*.test
+*.out
+/inventory/inventory
+.env
+.idea/
+.vscode/
