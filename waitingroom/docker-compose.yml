@@ -1,0 +1,67 @@
+# Waiting room for Experiment 1.
+#
+#   docker compose up -d --build --scale waiting-room=4      # 1, 2 or 4 nodes
+#   WR_MODE=local docker compose up -d --scale waiting-room=4 # per-node queues
+#
+# Clients (Locust) talk to the load balancer on http://localhost:8080.
+# By default the nodes call the real inventory router running on the host
+# (port 8081). To use the stub instead:
+#   WR_INVENTORY=http://stub-inventory:8081 docker compose --profile stub up -d
+services:
+  redis:
+    image: redis:7-alpine
+    ports: ["6379:6379"]
+
+  waiting-room:
+    build: .
+    environment:
+      WR_MODE: ${WR_MODE:-global}
+      WR_REDIS: redis:6379
+      WR_INVENTORY: ${WR_INVENTORY:-http://host.docker.internal:8081}
+      WR_ADMIT_RATE: ${WR_ADMIT_RATE:-0}       # per node; 0 = unlimited
+      WR_MAX_INFLIGHT: ${WR_MAX_INFLIGHT:-64}
+      WR_MAX_QUEUE: ${WR_MAX_QUEUE:-100000}
+      WR_RESULTS_DIR: /results
+    volumes:
+      - ./results:/results
+    extra_hosts:
+      - host.docker.internal:host-gateway  # reach the host's inventory on Linux too
+    depends_on: [redis]
+
+  lb:
+    image: nginx:1.27-alpine
+    ports: ["8080:80"]
+    volumes:
+      - ./deploy/nginx.conf:/etc/nginx/conf.d/default.conf:ro
+    depends_on: [waiting-room]
+
+  # Hetarth's real inventory (../inventory): 2 shards + router.
+  #   WR_INVENTORY=http://inventory-router:8081 docker compose --profile inventory up -d
+  # Strategy: INV_STRATEGY=lock|occ
+  inventory-shard0:
+    profiles: [inventory]
+    build: ../inventory
+    command: ["-shard-id=0", "-num-shards=2", "-port=8082", "-strategy=${INV_STRATEGY:-lock}"]
+  inventory-shard1:
+    profiles: [inventory]
+    build: ../inventory
+    command: ["-shard-id=1", "-num-shards=2", "-port=8083", "-strategy=${INV_STRATEGY:-lock}"]
+  inventory-router:
+    profiles: [inventory]
+    build: ../inventory
+    command: ["-mode=router", "-port=8081", "-shard-urls=http://inventory-shard0:8082,http://inventory-shard1:8083"]
+    ports: ["8081:8081"]
+    depends_on: [inventory-shard0, inventory-shard1]
+
+  stub-inventory:
+    profiles: [stub]
+    build: .
+    entrypoint: ["/usr/local/bin/stubinventory", "-port", "8081"]
+    ports: ["8081:8081"]
+
+  prometheus:
+    profiles: [monitoring]
+    image: prom/prometheus:latest
+    ports: ["9090:9090"]
+    volumes:
+      - ./deploy/prometheus.yml:/etc/prometheus/prometheus.yml:ro
