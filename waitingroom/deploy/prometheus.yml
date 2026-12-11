@@ -1,0 +1,11 @@
+# Scrapes every waiting-room replica (found through Docker DNS).
+# Subrahmanya: copy this job into the shared Prometheus config.
+global:
+  scrape_interval: 5s
+
+scrape_configs:
+  - job_name: waiting-room
+    dns_sd_configs:
+      - names: [waiting-room]
+        type: A
+        port: 8090
