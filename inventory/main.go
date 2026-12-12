@@ -27,7 +27,7 @@ type registerResponse struct {
 }
 
 func main() {
-	mode := flag.String("mode", "inventory", "inventory (a shard) | router (forwards to shards)")
+	mode := flag.String("mode", "inventory", "inventory (a shard) | router | exp2 | exp2-http")
 	port := flag.Int("port", 8081, "port to listen on")
 
 	// Shard flags
@@ -40,7 +40,37 @@ func main() {
 
 	// Router flags
 	shardURLs := flag.String("shard-urls", "", "router: comma-separated shard URLs, in shard-id order")
+
+	// Experiment 2 flags
+	trials := flag.Int("trials", 3, "exp2: repetitions per configuration")
+	expRequests := flag.Int("exp-requests", 0, "exp2: registrations per trial (default 100000 in-process, 20000 over HTTP)")
+	target := flag.String("target", "http://localhost:8081", "exp2-http: router URL")
+	outPath := flag.String("out", "", "exp2: CSV output path")
 	flag.Parse()
+
+	switch *mode {
+	case "exp2":
+		n, out := *expRequests, *outPath
+		if n == 0 {
+			n = 100000
+		}
+		if out == "" {
+			out = "results/exp2_inproc.csv"
+		}
+		if err := runExp2InProcess(*trials, n, *maxAttempts, out); err != nil {
+			log.Fatal(err)
+		}
+		return
+	case "exp2-http":
+		n := *expRequests
+		if n == 0 {
+			n = 20000
+		}
+		if err := runExp2HTTP(*target, *trials, n, *outPath); err != nil {
+			log.Fatal(err)
+		}
+		return
+	}
 
 	mux := http.NewServeMux()
 	mux.Handle("/metrics", promhttp.Handler())
