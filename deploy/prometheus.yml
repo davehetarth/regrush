@@ -1,0 +1,11 @@
+global:
+  scrape_interval: 5s
+  evaluation_interval: 5s
+
+scrape_configs:
+  - job_name: inventory-router
+    static_configs:
+      - targets: ["inventory-router:8081"]
+  - job_name: inventory-shards
+    static_configs:
+      - targets: ["inventory-shard0:8082", "inventory-shard1:8083"]

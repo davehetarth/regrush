@@ -1,0 +1,37 @@
+services:
+  inventory-shard0:
+    build: ../inventory
+    command: ["-shard-id=0", "-num-shards=2", "-port=8082", "-strategy=${INV_STRATEGY:-lock}"]
+
+  inventory-shard1:
+    build: ../inventory
+    command: ["-shard-id=1", "-num-shards=2", "-port=8083", "-strategy=${INV_STRATEGY:-lock}"]
+
+  inventory-router:
+    build: ../inventory
+    command: ["-mode=router", "-port=8081", "-shard-urls=http://inventory-shard0:8082,http://inventory-shard1:8083"]
+    ports: ["127.0.0.1:8081:8081"]
+    depends_on: [inventory-shard0, inventory-shard1]
+
+  prometheus:
+    image: prom/prometheus:v3.5.0
+    ports: ["127.0.0.1:9090:9090"]
+    volumes:
+      - ./prometheus.yml:/etc/prometheus/prometheus.yml:ro
+      - prometheus-data:/prometheus
+
+  grafana:
+    image: grafana/grafana:12.1.0
+    ports: ["127.0.0.1:3000:3000"]
+    environment:
+      GF_SECURITY_ADMIN_USER: ${GRAFANA_USER:-admin}
+      GF_SECURITY_ADMIN_PASSWORD: ${GRAFANA_PASSWORD:-admin}
+    volumes:
+      - grafana-data:/var/lib/grafana
+      - ./grafana/provisioning:/etc/grafana/provisioning:ro
+      - ./grafana/dashboards:/var/lib/grafana/dashboards:ro
+    depends_on: [prometheus]
+
+volumes:
+  prometheus-data:
+  grafana-data:
