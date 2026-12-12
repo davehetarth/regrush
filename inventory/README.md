@@ -65,6 +65,22 @@ returns `RETRY` (HTTP 503), and retrying is safe for the same reason.
 | `regrush_router_forward_duration_seconds{shard}` | Router → shard round trip |
 | `regrush_router_shard_errors_total{shard}` | Requests a shard couldn't receive |
 
+## Raft replication (one shard, 3 replicas)
+
+Each registration or reset becomes a Raft log entry. Once a majority of the 3 replicas has it,
+every replica applies it in the same order. Logs are in memory: a
+killed node rejoins empty and the leader catches it up.
+
+```bash
+./scripts/raft-cluster.sh start 500ms     # 3 replicas (:8082-8084) + router :8081
+./scripts/raft-cluster.sh status          # who is leader
+go run ./probe -duration=30s -out=run.csv # steady load; prints the longest gap with no success
+./scripts/raft-cluster.sh kill-leader     # run this while the probe is going
+./scripts/raft-cluster.sh restart n0      # bring the killed node back
+curl localhost:8081/audit                 # ok: true means no overbooking
+./scripts/raft-cluster.sh stop
+```
+
 ## Next
 
 Seat escrow (strategy 3), if time allows.

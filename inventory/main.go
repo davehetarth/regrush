@@ -38,8 +38,14 @@ func main() {
 	shardID := flag.Int("shard-id", 0, "this shard's ID, from 0 to num-shards-1")
 	numShards := flag.Int("num-shards", 1, "total number of shards")
 
+	// Raft flags (replicate this shard across several nodes)
+	raftID := flag.String("raft-id", "", "enable Raft: this node's ID (e.g. n0)")
+	raftAddr := flag.String("raft-addr", "127.0.0.1:9082", "Raft: address for peer-to-peer traffic")
+	raftPeers := flag.String("raft-peers", "", "Raft: all replicas of this shard, id=host:port,id=host:port,...")
+	raftTimeout := flag.Duration("raft-timeout", 500*time.Millisecond, "Raft: heartbeat and election timeout")
+
 	// Router flags
-	shardURLs := flag.String("shard-urls", "", "router: comma-separated shard URLs, in shard-id order")
+	shardURLs := flag.String("shard-urls", "", "router: comma-separated shards in shard-id order; a shard with Raft replicas is url|url|url")
 	flag.Parse()
 
 	mux := http.NewServeMux()
@@ -50,9 +56,30 @@ func main() {
 
 	switch *mode {
 	case "inventory":
-		inv, err := NewInventory(*strategy, *numCourses, *capacity, *maxAttempts, *shardID, *numShards)
+		st := *strategy
+		if *raftID != "" {
+			st = "lock"
+		}
+		inv, err := NewInventory(st, *numCourses, *capacity, *maxAttempts, *shardID, *numShards)
 		if err != nil {
 			log.Fatal(err)
+		}
+		if *raftID != "" {
+			if *strategy != "lock" {
+				log.Printf("raft mode applies writes serially; ignoring -strategy=%s and using lock", *strategy)
+			}
+			peers, err := parsePeers(*raftPeers)
+			if err != nil {
+				log.Fatal(err)
+			}
+			node, err := startRaft(inv, *raftID, *raftAddr, peers, *raftTimeout)
+			if err != nil {
+				log.Fatal(err)
+			}
+			node.routes(mux)
+			log.Printf("shard %d/%d replica %s on :%d (raft %s, %d peers, timeout=%s, %d courses, capacity=%d)",
+				*shardID, *numShards, *raftID, *port, *raftAddr, len(peers), *raftTimeout, len(inv.courses), *capacity)
+			break
 		}
 		inventoryRoutes(mux, inv)
 		log.Printf("shard %d/%d on :%d (strategy=%s, %d courses owned, capacity=%d)",
