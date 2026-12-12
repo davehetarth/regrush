@@ -30,7 +30,7 @@
       "id": 4, "type": "timeseries", "title": "Router shard errors per second",
       "gridPos": {"x": 12, "y": 8, "w": 12, "h": 8},
       "datasource": {"type": "prometheus", "uid": "prometheus"},
-      "targets": [{"refId": "A", "expr": "sum by (shard) (rate(regrush_router_shard_errors_total{job=\"inventory-router\"}[1m]))", "legendFormat": "shard {{shard}}"}],
+      "targets": [{"refId": "A", "expr": "sum by (shard) (rate(regrush_router_shard_errors_total{job=\"inventory-router\"}[1m])) or (0 * sum by (shard) (regrush_router_forward_duration_seconds_count{job=\"inventory-router\"}))", "legendFormat": "shard {{shard}}"}],
       "fieldConfig": {"defaults": {"unit": "ops"}, "overrides": []}
     },
     {

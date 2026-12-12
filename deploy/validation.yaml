@@ -1,0 +1,11 @@
+# Use with validate.py only. Ports are loopback-only and separate from the live stack.
+name: regrush-validation
+services:
+  grafana:
+    environment:
+      GF_AUTH_ANONYMOUS_ENABLED: "true"
+      GF_AUTH_ANONYMOUS_ORG_ROLE: Viewer
+  loadgen:
+    build: ../waitingroom
+    entrypoint: ["/usr/local/bin/loadgen"]
+    profiles: [tools]
