@@ -27,7 +27,7 @@ type registerResponse struct {
 }
 
 func main() {
-	mode := flag.String("mode", "inventory", "inventory (a shard) | router (forwards to shards)")
+	mode := flag.String("mode", "inventory", "inventory (a shard) | router | exp2 | exp2-http")
 	port := flag.Int("port", 8081, "port to listen on")
 
 	// Shard flags
@@ -38,15 +38,39 @@ func main() {
 	shardID := flag.Int("shard-id", 0, "this shard's ID, from 0 to num-shards-1")
 	numShards := flag.Int("num-shards", 1, "total number of shards")
 
-	// Raft flags (replicate this shard across several nodes)
-	raftID := flag.String("raft-id", "", "enable Raft: this node's ID (e.g. n0)")
-	raftAddr := flag.String("raft-addr", "127.0.0.1:9082", "Raft: address for peer-to-peer traffic")
-	raftPeers := flag.String("raft-peers", "", "Raft: all replicas of this shard, id=host:port,id=host:port,...")
-	raftTimeout := flag.Duration("raft-timeout", 500*time.Millisecond, "Raft: heartbeat and election timeout")
-
 	// Router flags
-	shardURLs := flag.String("shard-urls", "", "router: comma-separated shards in shard-id order; a shard with Raft replicas is url|url|url")
+	shardURLs := flag.String("shard-urls", "", "router: comma-separated shard URLs, in shard-id order")
+
+	// Experiment 2 flags
+	trials := flag.Int("trials", 3, "exp2: repetitions per configuration")
+	expRequests := flag.Int("exp-requests", 0, "exp2: registrations per trial (default 100000 in-process, 20000 over HTTP)")
+	target := flag.String("target", "http://localhost:8081", "exp2-http: router URL")
+	outPath := flag.String("out", "", "exp2: CSV output path")
 	flag.Parse()
+
+	switch *mode {
+	case "exp2":
+		n, out := *expRequests, *outPath
+		if n == 0 {
+			n = 100000
+		}
+		if out == "" {
+			out = "results/exp2_inproc.csv"
+		}
+		if err := runExp2InProcess(*trials, n, *maxAttempts, out); err != nil {
+			log.Fatal(err)
+		}
+		return
+	case "exp2-http":
+		n := *expRequests
+		if n == 0 {
+			n = 20000
+		}
+		if err := runExp2HTTP(*target, *trials, n, *outPath); err != nil {
+			log.Fatal(err)
+		}
+		return
+	}
 
 	mux := http.NewServeMux()
 	mux.Handle("/metrics", promhttp.Handler())
@@ -56,30 +80,9 @@ func main() {
 
 	switch *mode {
 	case "inventory":
-		st := *strategy
-		if *raftID != "" {
-			st = "lock"
-		}
-		inv, err := NewInventory(st, *numCourses, *capacity, *maxAttempts, *shardID, *numShards)
+		inv, err := NewInventory(*strategy, *numCourses, *capacity, *maxAttempts, *shardID, *numShards)
 		if err != nil {
 			log.Fatal(err)
-		}
-		if *raftID != "" {
-			if *strategy != "lock" {
-				log.Printf("raft mode applies writes serially; ignoring -strategy=%s and using lock", *strategy)
-			}
-			peers, err := parsePeers(*raftPeers)
-			if err != nil {
-				log.Fatal(err)
-			}
-			node, err := startRaft(inv, *raftID, *raftAddr, peers, *raftTimeout)
-			if err != nil {
-				log.Fatal(err)
-			}
-			node.routes(mux)
-			log.Printf("shard %d/%d replica %s on :%d (raft %s, %d peers, timeout=%s, %d courses, capacity=%d)",
-				*shardID, *numShards, *raftID, *port, *raftAddr, len(peers), *raftTimeout, len(inv.courses), *capacity)
-			break
 		}
 		inventoryRoutes(mux, inv)
 		log.Printf("shard %d/%d on :%d (strategy=%s, %d courses owned, capacity=%d)",
