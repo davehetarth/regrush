@@ -1,0 +1,2 @@
+run,admitted,throughput_rps,wait_p50_ms,wait_p95_ms,wait_p99_ms,total_p50_ms,total_p95_ms,total_p99_ms,drift_mean,drift_p95,drift_max,out_of_order_pairs,kendall_tau_distance,success,full,failed,mean_attempts
+exp1-global-n1-r50-t2r,15114,49.992282519943394,1759.4565,3150.65985,3305.836539999999,1760.726,3151.9339999999997,3306.9683099999993,0.0,0.0,0,0,0.0,2668,12446,0,1.0

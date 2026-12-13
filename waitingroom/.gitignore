@@ -1,2 +1,7 @@
 bin/
-results/
+results/*
+!results/README.md
+!results/exp1-final-by-config.csv
+!results/summary-exp1-full.csv
+!results/rerun-exp1.csv
+!results/exp1-full.log
