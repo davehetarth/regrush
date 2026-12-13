@@ -1,3 +1,10 @@
 .venv/
 __pycache__/
-results/
+.exp3/
+# Raw results stay local; only Exp 3's summary, table and charts are committed.
+results/*
+!results/exp3/
+results/exp3/*
+!results/exp3/summary.csv
+!results/exp3/table.md
+!results/exp3/*.png
