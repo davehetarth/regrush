@@ -1,0 +1,657 @@
+ Image waitingroom-inventory-router Building 
+ Image waitingroom-waiting-room Building 
+ Image waitingroom-inventory-shard0 Building 
+ Image waitingroom-inventory-shard1 Building 
+ Image waitingroom-waiting-room Built 
+ Image waitingroom-inventory-router Built 
+ Image waitingroom-inventory-shard0 Built 
+ Image waitingroom-inventory-shard1 Built 
+### exp1-global-n1-r50-t1  (admit-rate 50/s per node, 5m)
+sent 15023 arrivals in 5m0.006s (50.1/s); waiting for answers...
+results: map[FULL:12424 SUCCESS:2599]
+client latency ms: p50=437.0 p95=1390.1 p99=1580.3 max=1716.4
+  inventory audit: ok=True overbooked_sections=0 confirmed=2599
+== exp1-global-n1-r50-t1
+  admitted 15023  throughput 49.8/s  per node {'af1d45db930a': 15023}
+  wait  ms  p50 433.5  p95 1386.2  p99 1576.6
+  total ms  p50 434.7  p95 1387.4  p99 1578.3
+  fairness  drift mean 0.00  p95 0  max 0  out-of-order pairs 0 (tau distance 0.00000)
+  results   SUCCESS 2599  FULL 12424  FAILED 0  mean attempts 1.00
+appended 1 row(s) to results/summary-exp1-full.csv
+### exp1-global-n1-r50-t2  (admit-rate 50/s per node, 5m)
+sent 14748 arrivals in 5m0.042s (49.2/s); waiting for answers...
+results: map[FULL:12092 SUCCESS:2656]
+client latency ms: p50=459.3 p95=1903.4 p99=2253.9 max=2601.0
+  inventory audit: ok=True overbooked_sections=0 confirmed=2656
+== exp1-global-n1-r50-t2
+  admitted 14748  throughput 3.1/s  per node {'af1d45db930a': 14748}
+  wait  ms  p50 455.7  p95 1941.1  p99 376104.6
+  total ms  p50 457.0  p95 1942.1  p99 376106.2
+  fairness  drift mean 0.00  p95 0  max 0  out-of-order pairs 0 (tau distance 0.00000)
+  results   SUCCESS 2656  FULL 12092  FAILED 0  mean attempts 1.00
+appended 1 row(s) to results/summary-exp1-full.csv
+### exp1-global-n1-r50-t3  (admit-rate 50/s per node, 5m)
+sent 15035 arrivals in 5m0.015s (50.1/s); waiting for answers...
+results: map[FULL:12400 SUCCESS:2635]
+client latency ms: p50=1123.3 p95=2300.7 p99=2662.0 max=2925.3
+  inventory audit: ok=True overbooked_sections=0 confirmed=2635
+== exp1-global-n1-r50-t3
+  admitted 15035  throughput 49.9/s  per node {'af1d45db930a': 15035}
+  wait  ms  p50 1119.8  p95 2297.3  p99 2659.1
+  total ms  p50 1121.1  p95 2298.5  p99 2660.2
+  fairness  drift mean 0.00  p95 0  max 0  out-of-order pairs 0 (tau distance 0.00000)
+  results   SUCCESS 2635  FULL 12400  FAILED 0  mean attempts 1.00
+appended 1 row(s) to results/summary-exp1-full.csv
+### exp1-global-n1-r100-t1  (admit-rate 50/s per node, 5m)
+sent 29791 arrivals in 5m0.016s (99.3/s); waiting for answers...
+results: map[FULL:4209 HTTP_ERROR:3394 SUCCESS:1809 WAITING:20379]
+client latency ms: p50=60002.7 p95=60006.2 p99=60008.6 max=60180.5
+  inventory audit: ok=True overbooked_sections=0 confirmed=2801
+== exp1-global-n1-r100-t1
+  admitted 18152  throughput 50.0/s  per node {'af1d45db930a': 18152}
+  wait  ms  p50 90260.7  p95 153184.1  p99 160275.0
+  total ms  p50 90262.0  p95 153185.3  p99 160276.3
+  fairness  drift mean 0.00  p95 0  max 0  out-of-order pairs 0 (tau distance 0.00000)
+  results   SUCCESS 2801  FULL 15351  FAILED 0  mean attempts 1.00
+appended 1 row(s) to results/summary-exp1-full.csv
+### exp1-global-n1-r100-t2  (admit-rate 50/s per node, 5m)
+sent 30221 arrivals in 5m0.01s (100.7/s); waiting for answers...
+results: map[FULL:4100 HTTP_ERROR:3755 SUCCESS:1753 WAITING:20613]
+client latency ms: p50=60002.7 p95=60006.2 p99=60008.4 max=60022.7
+  inventory audit: ok=True overbooked_sections=0 confirmed=2799
+== exp1-global-n1-r100-t2
+  admitted 18161  throughput 50.0/s  per node {'af1d45db930a': 18161}
+  wait  ms  p50 92704.3  p95 154510.1  p99 161584.0
+  total ms  p50 92707.2  p95 154511.5  p99 161585.1
+  fairness  drift mean 0.00  p95 0  max 0  out-of-order pairs 0 (tau distance 0.00000)
+  results   SUCCESS 2799  FULL 15362  FAILED 0  mean attempts 1.00
+appended 1 row(s) to results/summary-exp1-full.csv
+### exp1-global-n1-r100-t3  (admit-rate 50/s per node, 5m)
+sent 30256 arrivals in 5m0.015s (100.8/s); waiting for answers...
+results: map[FULL:4075 HTTP_ERROR:3763 SUCCESS:1767 WAITING:20651]
+client latency ms: p50=60002.7 p95=60006.2 p99=60008.7 max=60103.6
+  inventory audit: ok=True overbooked_sections=0 confirmed=2790
+== exp1-global-n1-r100-t3
+  admitted 18158  throughput 50.0/s  per node {'af1d45db930a': 18158}
+  wait  ms  p50 92846.9  p95 155475.6  p99 161876.9
+  total ms  p50 92848.0  p95 155476.6  p99 161878.3
+  fairness  drift mean 0.00  p95 0  max 0  out-of-order pairs 0 (tau distance 0.00000)
+  results   SUCCESS 2790  FULL 15368  FAILED 0  mean attempts 1.00
+appended 1 row(s) to results/summary-exp1-full.csv
+### exp1-global-n1-r200-t1  (admit-rate 50/s per node, 5m)
+sent 59898 arrivals in 5m0.001s (199.7/s); waiting for answers...
+results: map[FULL:2534 HTTP_ERROR:31401 SUCCESS:1436 WAITING:24527]
+client latency ms: p50=5.0 p95=60005.1 p99=60007.6 max=60037.6
+  inventory audit: ok=True overbooked_sections=0 confirmed=2840
+== exp1-global-n1-r200-t1
+  admitted 18158  throughput 50.0/s  per node {'af1d45db930a': 18158}
+  wait  ms  p50 102145.1  p95 185963.4  p99 185983.4
+  total ms  p50 102146.4  p95 185964.5  p99 185984.6
+  fairness  drift mean 0.00  p95 0  max 0  out-of-order pairs 0 (tau distance 0.00000)
+  results   SUCCESS 2841  FULL 15317  FAILED 0  mean attempts 1.00
+appended 1 row(s) to results/summary-exp1-full.csv
+### exp1-global-n1-r200-t2  (admit-rate 50/s per node, 5m)
+sent 59926 arrivals in 5m0.014s (199.7/s); waiting for answers...
+results: map[ADMITTED:1 FULL:2643 HTTP_ERROR:31428 SUCCESS:1363 WAITING:24491]
+client latency ms: p50=5.0 p95=60005.1 p99=60007.6 max=60105.3
+  inventory audit: ok=True overbooked_sections=0 confirmed=2796
+== exp1-global-n1-r200-t2
+  admitted 18159  throughput 50.0/s  per node {'af1d45db930a': 18159}
+  wait  ms  p50 102035.4  p95 185993.3  p99 186021.5
+  total ms  p50 102037.2  p95 185994.5  p99 186022.6
+  fairness  drift mean 0.00  p95 0  max 0  out-of-order pairs 0 (tau distance 0.00000)
+  results   SUCCESS 2797  FULL 15362  FAILED 0  mean attempts 1.00
+appended 1 row(s) to results/summary-exp1-full.csv
+### exp1-global-n1-r200-t3  (admit-rate 50/s per node, 5m)
+sent 59980 arrivals in 5m0.008s (199.9/s); waiting for answers...
+results: map[ADMITTED:1 FULL:2561 HTTP_ERROR:31482 SUCCESS:1425 WAITING:24511]
+client latency ms: p50=5.0 p95=60005.1 p99=60007.7 max=60038.2
+  inventory audit: ok=True overbooked_sections=0 confirmed=2800
+== exp1-global-n1-r200-t3
+  admitted 18158  throughput 50.0/s  per node {'af1d45db930a': 18158}
+  wait  ms  p50 101997.5  p95 185966.9  p99 185988.8
+  total ms  p50 101998.9  p95 185968.4  p99 185990.0
+  fairness  drift mean 0.00  p95 0  max 0  out-of-order pairs 0 (tau distance 0.00000)
+  results   SUCCESS 2801  FULL 15357  FAILED 0  mean attempts 1.00
+appended 1 row(s) to results/summary-exp1-full.csv
+### exp1-global-n2-r50-t1  (admit-rate 50/s per node, 5m)
+sent 15036 arrivals in 5m0.002s (50.1/s); waiting for answers...
+results: map[FULL:12334 SUCCESS:2702]
+client latency ms: p50=17.2 p95=35.1 p99=46.9 max=105.7
+  inventory audit: ok=True overbooked_sections=0 confirmed=2702
+== exp1-global-n2-r50-t1
+  admitted 15036  throughput 50.1/s  per node {'70dfebc6a188': 8247, 'af1d45db930a': 6789}
+  wait  ms  p50 14.0  p95 32.0  p99 43.5
+  total ms  p50 15.3  p95 33.2  p99 44.9
+  fairness  drift mean 0.00  p95 0  max 0  out-of-order pairs 0 (tau distance 0.00000)
+  results   SUCCESS 2702  FULL 12334  FAILED 0  mean attempts 1.00
+appended 1 row(s) to results/summary-exp1-full.csv
+### exp1-global-n2-r50-t2  (admit-rate 50/s per node, 5m)
+sent 15071 arrivals in 5m0.017s (50.2/s); waiting for answers...
+results: map[FULL:12460 SUCCESS:2611]
+client latency ms: p50=16.6 p95=35.2 p99=47.5 max=79.1
+  inventory audit: ok=True overbooked_sections=0 confirmed=2611
+== exp1-global-n2-r50-t2
+  admitted 15071  throughput 50.2/s  per node {'70dfebc6a188': 8082, 'af1d45db930a': 6989}
+  wait  ms  p50 13.4  p95 31.8  p99 43.6
+  total ms  p50 14.7  p95 33.1  p99 45.1
+  fairness  drift mean 0.00  p95 0  max 0  out-of-order pairs 0 (tau distance 0.00000)
+  results   SUCCESS 2611  FULL 12460  FAILED 0  mean attempts 1.00
+appended 1 row(s) to results/summary-exp1-full.csv
+### exp1-global-n2-r50-t3  (admit-rate 50/s per node, 5m)
+sent 14884 arrivals in 5m0.006s (49.6/s); waiting for answers...
+results: map[FULL:12170 SUCCESS:2714]
+client latency ms: p50=12.6 p95=30.8 p99=42.6 max=88.4
+  inventory audit: ok=True overbooked_sections=0 confirmed=2714
+== exp1-global-n2-r50-t3
+  admitted 14884  throughput 49.6/s  per node {'70dfebc6a188': 7124, 'af1d45db930a': 7760}
+  wait  ms  p50 9.2  p95 27.6  p99 39.3
+  total ms  p50 10.5  p95 28.7  p99 40.4
+  fairness  drift mean 0.00  p95 0  max 0  out-of-order pairs 0 (tau distance 0.00000)
+  results   SUCCESS 2714  FULL 12170  FAILED 0  mean attempts 1.00
+appended 1 row(s) to results/summary-exp1-full.csv
+### exp1-global-n2-r100-t1  (admit-rate 50/s per node, 5m)
+sent 29915 arrivals in 5m0.006s (99.7/s); waiting for answers...
+results: map[FULL:26920 SUCCESS:2995]
+client latency ms: p50=417.0 p95=954.2 p99=1472.2 max=1719.1
+  inventory audit: ok=True overbooked_sections=0 confirmed=2995
+== exp1-global-n2-r100-t1
+  admitted 29915  throughput 99.2/s  per node {'70dfebc6a188': 14960, 'af1d45db930a': 14955}
+  wait  ms  p50 414.1  p95 951.1  p99 1468.9
+  total ms  p50 415.2  p95 952.4  p99 1470.1
+  fairness  drift mean 0.00  p95 0  max 0  out-of-order pairs 0 (tau distance 0.00000)
+  results   SUCCESS 2995  FULL 26920  FAILED 0  mean attempts 1.00
+appended 1 row(s) to results/summary-exp1-full.csv
+### exp1-global-n2-r100-t2  (admit-rate 50/s per node, 5m)
+sent 30086 arrivals in 5m0.016s (100.3/s); waiting for answers...
+results: map[FULL:27090 SUCCESS:2996]
+client latency ms: p50=1566.8 p95=2031.4 p99=2193.6 max=2282.5
+  inventory audit: ok=True overbooked_sections=0 confirmed=2996
+== exp1-global-n2-r100-t2
+  admitted 30086  throughput 99.9/s  per node {'70dfebc6a188': 15042, 'af1d45db930a': 15044}
+  wait  ms  p50 1563.6  p95 2028.0  p99 2190.2
+  total ms  p50 1564.8  p95 2029.4  p99 2191.4
+  fairness  drift mean 0.00  p95 0  max 0  out-of-order pairs 0 (tau distance 0.00000)
+  results   SUCCESS 2996  FULL 27090  FAILED 0  mean attempts 1.00
+appended 1 row(s) to results/summary-exp1-full.csv
+### exp1-global-n2-r100-t3  (admit-rate 50/s per node, 5m)
+sent 30040 arrivals in 5m0.012s (100.1/s); waiting for answers...
+results: map[FULL:27043 SUCCESS:2997]
+client latency ms: p50=1157.7 p95=2219.0 p99=2470.0 max=2630.7
+  inventory audit: ok=True overbooked_sections=0 confirmed=2997
+== exp1-global-n2-r100-t3
+  admitted 30040  throughput 99.8/s  per node {'70dfebc6a188': 15017, 'af1d45db930a': 15023}
+  wait  ms  p50 1154.4  p95 2215.6  p99 2466.7
+  total ms  p50 1155.7  p95 2216.9  p99 2467.9
+  fairness  drift mean 0.00  p95 0  max 0  out-of-order pairs 0 (tau distance 0.00000)
+  results   SUCCESS 2997  FULL 27043  FAILED 0  mean attempts 1.00
+appended 1 row(s) to results/summary-exp1-full.csv
+### exp1-global-n2-r200-t1  (admit-rate 50/s per node, 5m)
+sent 60166 arrivals in 5m0.007s (200.5/s); waiting for answers...
+results: map[FULL:32099 HTTP_ERROR:25067 SUCCESS:3000]
+client latency ms: p50=24826.2 p95=51000.1 p99=51002.0 max=51014.2
+  inventory audit: ok=True overbooked_sections=0 confirmed=3000
+== exp1-global-n2-r200-t1
+  admitted 35099  throughput 100.0/s  per node {'70dfebc6a188': 17549, 'af1d45db930a': 17550}
+  wait  ms  p50 50983.9  p95 50997.4  p99 50998.6
+  total ms  p50 50985.0  p95 50998.6  p99 50999.8
+  fairness  drift mean 0.00  p95 0  max 0  out-of-order pairs 0 (tau distance 0.00000)
+  results   SUCCESS 3000  FULL 32099  FAILED 0  mean attempts 1.00
+appended 1 row(s) to results/summary-exp1-full.csv
+### exp1-global-n2-r200-t2  (admit-rate 50/s per node, 5m)
+sent 60185 arrivals in 5m0.004s (200.6/s); waiting for answers...
+results: map[FULL:32092 HTTP_ERROR:25095 SUCCESS:2998]
+client latency ms: p50=25000.2 p95=51074.8 p99=51084.8 max=51106.9
+  inventory audit: ok=True overbooked_sections=0 confirmed=2998
+== exp1-global-n2-r200-t2
+  admitted 35090  throughput 100.0/s  per node {'70dfebc6a188': 17545, 'af1d45db930a': 17545}
+  wait  ms  p50 50983.3  p95 51076.4  p99 51082.3
+  total ms  p50 50984.4  p95 51077.7  p99 51083.8
+  fairness  drift mean 0.00  p95 0  max 0  out-of-order pairs 0 (tau distance 0.00000)
+  results   SUCCESS 2998  FULL 32092  FAILED 0  mean attempts 1.00
+appended 1 row(s) to results/summary-exp1-full.csv
+### exp1-global-n2-r200-t3  (admit-rate 50/s per node, 5m)
+sent 59798 arrivals in 5m0.017s (199.3/s); waiting for answers...
+results: map[FULL:32099 HTTP_ERROR:24699 SUCCESS:3000]
+client latency ms: p50=25455.3 p95=50999.3 p99=51001.9 max=51009.8
+  inventory audit: ok=True overbooked_sections=0 confirmed=3000
+== exp1-global-n2-r200-t3
+  admitted 35099  throughput 100.0/s  per node {'70dfebc6a188': 17549, 'af1d45db930a': 17550}
+  wait  ms  p50 50976.4  p95 50996.4  p99 50998.0
+  total ms  p50 50977.7  p95 50997.8  p99 50999.5
+  fairness  drift mean 0.00  p95 0  max 0  out-of-order pairs 0 (tau distance 0.00000)
+  results   SUCCESS 3000  FULL 32099  FAILED 0  mean attempts 1.00
+appended 1 row(s) to results/summary-exp1-full.csv
+### exp1-global-n4-r50-t1  (admit-rate 50/s per node, 5m)
+sent 14953 arrivals in 5m0.013s (49.8/s); waiting for answers...
+results: map[FULL:12315 SUCCESS:2638]
+client latency ms: p50=11.5 p95=22.3 p99=24.4 max=79.8
+  inventory audit: ok=True overbooked_sections=0 confirmed=2638
+== exp1-global-n4-r50-t1
+  admitted 14953  throughput 49.8/s  per node {'70dfebc6a188': 1499, '9fac3c722619': 3361, 'af1d45db930a': 4999, 'b859317c8a25': 5094}
+  wait  ms  p50 8.1  p95 18.3  p99 20.4
+  total ms  p50 9.4  p95 19.9  p99 22.0
+  fairness  drift mean 0.00  p95 0  max 0  out-of-order pairs 0 (tau distance 0.00000)
+  results   SUCCESS 2638  FULL 12315  FAILED 0  mean attempts 1.00
+appended 1 row(s) to results/summary-exp1-full.csv
+### exp1-global-n4-r50-t2  (admit-rate 50/s per node, 5m)
+sent 15209 arrivals in 5m0.003s (50.7/s); waiting for answers...
+results: map[FULL:12549 SUCCESS:2660]
+client latency ms: p50=13.0 p95=22.7 p99=24.9 max=39.2
+  inventory audit: ok=True overbooked_sections=0 confirmed=2660
+== exp1-global-n4-r50-t2
+  admitted 15209  throughput 50.7/s  per node {'70dfebc6a188': 1643, '9fac3c722619': 2314, 'af1d45db930a': 5955, 'b859317c8a25': 5297}
+  wait  ms  p50 9.4  p95 18.7  p99 20.8
+  total ms  p50 10.8  p95 20.3  p99 22.4
+  fairness  drift mean 0.00  p95 0  max 0  out-of-order pairs 0 (tau distance 0.00000)
+  results   SUCCESS 2660  FULL 12549  FAILED 0  mean attempts 1.00
+appended 1 row(s) to results/summary-exp1-full.csv
+### exp1-global-n4-r50-t3  (admit-rate 50/s per node, 5m)
+sent 15136 arrivals in 5m0.024s (50.4/s); waiting for answers...
+results: map[FULL:12463 SUCCESS:2673]
+client latency ms: p50=9.2 p95=20.7 p99=23.3 max=57.9
+  inventory audit: ok=True overbooked_sections=0 confirmed=2673
+== exp1-global-n4-r50-t3
+  admitted 15136  throughput 50.5/s  per node {'70dfebc6a188': 3788, '9fac3c722619': 2195, 'af1d45db930a': 4783, 'b859317c8a25': 4370}
+  wait  ms  p50 5.8  p95 17.0  p99 19.2
+  total ms  p50 7.1  p95 18.4  p99 20.8
+  fairness  drift mean 0.00  p95 0  max 0  out-of-order pairs 0 (tau distance 0.00000)
+  results   SUCCESS 2673  FULL 12463  FAILED 0  mean attempts 1.00
+appended 1 row(s) to results/summary-exp1-full.csv
+### exp1-global-n4-r100-t1  (admit-rate 50/s per node, 5m)
+sent 30023 arrivals in 5m0.016s (100.1/s); waiting for answers...
+results: map[FULL:27030 SUCCESS:2993]
+client latency ms: p50=12.4 p95=22.6 p99=29.2 max=73.5
+  inventory audit: ok=True overbooked_sections=0 confirmed=2993
+== exp1-global-n4-r100-t1
+  admitted 30023  throughput 100.1/s  per node {'70dfebc6a188': 5531, '9fac3c722619': 7375, 'af1d45db930a': 5514, 'b859317c8a25': 11603}
+  wait  ms  p50 9.5  p95 19.2  p99 26.0
+  total ms  p50 10.6  p95 20.4  p99 27.1
+  fairness  drift mean 0.00  p95 0  max 0  out-of-order pairs 0 (tau distance 0.00000)
+  results   SUCCESS 2993  FULL 27030  FAILED 0  mean attempts 1.00
+appended 1 row(s) to results/summary-exp1-full.csv
+### exp1-global-n4-r100-t2  (admit-rate 50/s per node, 5m)
+sent 30026 arrivals in 5m0.001s (100.1/s); waiting for answers...
+results: map[FULL:27028 SUCCESS:2998]
+client latency ms: p50=8.7 p95=18.9 p99=25.3 max=103.5
+  inventory audit: ok=True overbooked_sections=0 confirmed=2998
+== exp1-global-n4-r100-t2
+  admitted 30026  throughput 100.1/s  per node {'70dfebc6a188': 8132, '9fac3c722619': 7282, 'af1d45db930a': 8581, 'b859317c8a25': 6031}
+  wait  ms  p50 5.7  p95 16.2  p99 22.5
+  total ms  p50 6.8  p95 17.1  p99 23.5
+  fairness  drift mean 0.00  p95 0  max 0  out-of-order pairs 0 (tau distance 0.00000)
+  results   SUCCESS 2998  FULL 27028  FAILED 0  mean attempts 1.00
+appended 1 row(s) to results/summary-exp1-full.csv
+### exp1-global-n4-r100-t3  (admit-rate 50/s per node, 5m)
+sent 30247 arrivals in 5m0.005s (100.8/s); waiting for answers...
+results: map[FULL:27247 SUCCESS:3000]
+client latency ms: p50=13.3 p95=24.0 p99=31.4 max=53.7
+  inventory audit: ok=True overbooked_sections=0 confirmed=3000
+== exp1-global-n4-r100-t3
+  admitted 30247  throughput 100.8/s  per node {'70dfebc6a188': 5175, '9fac3c722619': 6465, 'af1d45db930a': 9843, 'b859317c8a25': 8764}
+  wait  ms  p50 9.9  p95 19.8  p99 27.7
+  total ms  p50 11.3  p95 21.4  p99 29.2
+  fairness  drift mean 0.00  p95 0  max 0  out-of-order pairs 0 (tau distance 0.00000)
+  results   SUCCESS 3000  FULL 27247  FAILED 0  mean attempts 1.00
+appended 1 row(s) to results/summary-exp1-full.csv
+### exp1-global-n4-r200-t1  (admit-rate 50/s per node, 5m)
+sent 59707 arrivals in 5m0.019s (199.0/s); waiting for answers...
+results: map[FULL:56707 SUCCESS:3000]
+client latency ms: p50=274.4 p95=615.6 p99=752.0 max=875.8
+  inventory audit: ok=True overbooked_sections=0 confirmed=3000
+== exp1-global-n4-r200-t1
+  admitted 59707  throughput 199.0/s  per node {'70dfebc6a188': 14900, '9fac3c722619': 14926, 'af1d45db930a': 14954, 'b859317c8a25': 14927}
+  wait  ms  p50 270.9  p95 612.2  p99 748.9
+  total ms  p50 272.4  p95 613.7  p99 749.8
+  fairness  drift mean 0.00  p95 0  max 0  out-of-order pairs 0 (tau distance 0.00000)
+  results   SUCCESS 3000  FULL 56707  FAILED 0  mean attempts 1.00
+appended 1 row(s) to results/summary-exp1-full.csv
+### exp1-global-n4-r200-t2  (admit-rate 50/s per node, 5m)
+sent 60377 arrivals in 5m0.006s (201.3/s); waiting for answers...
+results: map[FULL:57377 SUCCESS:3000]
+client latency ms: p50=1722.2 p95=2536.6 p99=2681.3 max=2780.7
+  inventory audit: ok=True overbooked_sections=0 confirmed=3000
+== exp1-global-n4-r200-t2
+  admitted 60377  throughput 200.0/s  per node {'70dfebc6a188': 15093, '9fac3c722619': 15096, 'af1d45db930a': 15094, 'b859317c8a25': 15094}
+  wait  ms  p50 1718.2  p95 2533.4  p99 2677.7
+  total ms  p50 1719.6  p95 2534.7  p99 2678.9
+  fairness  drift mean 0.00  p95 0  max 0  out-of-order pairs 0 (tau distance 0.00000)
+  results   SUCCESS 3000  FULL 57377  FAILED 0  mean attempts 1.00
+appended 1 row(s) to results/summary-exp1-full.csv
+### exp1-global-n4-r200-t3  (admit-rate 50/s per node, 5m)
+sent 59784 arrivals in 5m0.002s (199.3/s); waiting for answers...
+results: map[FULL:56784 SUCCESS:3000]
+client latency ms: p50=419.7 p95=928.7 p99=995.1 max=1110.1
+  inventory audit: ok=True overbooked_sections=0 confirmed=3000
+== exp1-global-n4-r200-t3
+  admitted 59784  throughput 199.3/s  per node {'70dfebc6a188': 14959, '9fac3c722619': 14907, 'af1d45db930a': 14965, 'b859317c8a25': 14953}
+  wait  ms  p50 416.3  p95 924.7  p99 990.7
+  total ms  p50 417.7  p95 925.8  p99 992.0
+  fairness  drift mean 0.00  p95 0  max 0  out-of-order pairs 0 (tau distance 0.00000)
+  results   SUCCESS 3000  FULL 56784  FAILED 0  mean attempts 1.00
+appended 1 row(s) to results/summary-exp1-full.csv
+### exp1-local-n1-r50-t1  (admit-rate 50/s per node, 5m)
+sent 15073 arrivals in 5m0.024s (50.2/s); waiting for answers...
+results: map[FULL:12419 SUCCESS:2654]
+client latency ms: p50=1662.3 p95=2850.8 p99=3282.7 max=3460.8
+  inventory audit: ok=True overbooked_sections=0 confirmed=2654
+== exp1-local-n1-r50-t1
+  admitted 15073  throughput 50.0/s  per node {'c50d5f77b423': 15073}
+  wait  ms  p50 1659.3  p95 2847.5  p99 3279.6
+  total ms  p50 1660.6  p95 2848.7  p99 3280.6
+  fairness  drift mean 0.00  p95 0  max 0  out-of-order pairs 0 (tau distance 0.00000)
+  results   SUCCESS 2654  FULL 12419  FAILED 0  mean attempts 1.00
+appended 1 row(s) to results/summary-exp1-full.csv
+### exp1-local-n1-r50-t2  (admit-rate 50/s per node, 5m)
+sent 15144 arrivals in 5m0.02s (50.5/s); waiting for answers...
+results: map[FULL:12504 SUCCESS:2640]
+client latency ms: p50=2271.7 p95=3043.4 p99=3307.8 max=3485.2
+  inventory audit: ok=True overbooked_sections=0 confirmed=2640
+== exp1-local-n1-r50-t2
+  admitted 15144  throughput 50.0/s  per node {'c50d5f77b423': 15144}
+  wait  ms  p50 2268.4  p95 3039.1  p99 3304.0
+  total ms  p50 2269.8  p95 3040.8  p99 3305.2
+  fairness  drift mean 0.00  p95 0  max 0  out-of-order pairs 0 (tau distance 0.00000)
+  results   SUCCESS 2640  FULL 12504  FAILED 0  mean attempts 1.00
+appended 1 row(s) to results/summary-exp1-full.csv
+### exp1-local-n1-r50-t3  (admit-rate 50/s per node, 5m)
+sent 14905 arrivals in 5m0.002s (49.7/s); waiting for answers...
+results: map[FULL:12216 SUCCESS:2689]
+client latency ms: p50=474.1 p95=1578.6 p99=2277.8 max=2839.7
+  inventory audit: ok=True overbooked_sections=0 confirmed=2689
+== exp1-local-n1-r50-t3
+  admitted 14905  throughput 49.2/s  per node {'c50d5f77b423': 14905}
+  wait  ms  p50 470.7  p95 1575.2  p99 2274.9
+  total ms  p50 472.0  p95 1576.3  p99 2275.9
+  fairness  drift mean 0.00  p95 0  max 1  out-of-order pairs 1 (tau distance 0.00000)
+  results   SUCCESS 2689  FULL 12216  FAILED 0  mean attempts 1.00
+appended 1 row(s) to results/summary-exp1-full.csv
+### exp1-local-n1-r100-t1  (admit-rate 50/s per node, 5m)
+sent 30184 arrivals in 5m0.017s (100.6/s); waiting for answers...
+results: map[FULL:4206 HTTP_ERROR:3775 SUCCESS:1758 WAITING:20445]
+client latency ms: p50=60002.6 p95=60006.1 p99=60008.3 max=60018.4
+  inventory audit: ok=True overbooked_sections=0 confirmed=2814
+== exp1-local-n1-r100-t1
+  admitted 18159  throughput 50.0/s  per node {'c50d5f77b423': 18159}
+  wait  ms  p50 90937.7  p95 154204.2  p99 161291.4
+  total ms  p50 90939.7  p95 154205.6  p99 161292.5
+  fairness  drift mean 0.00  p95 0  max 0  out-of-order pairs 0 (tau distance 0.00000)
+  results   SUCCESS 2814  FULL 15345  FAILED 0  mean attempts 1.00
+appended 1 row(s) to results/summary-exp1-full.csv
+### exp1-local-n1-r100-t2  (admit-rate 50/s per node, 5m)
+sent 30199 arrivals in 5m0.002s (100.7/s); waiting for answers...
+results: map[FULL:4193 HTTP_ERROR:3758 SUCCESS:1699 WAITING:20549]
+client latency ms: p50=60002.6 p95=60006.2 p99=60008.5 max=60123.6
+  inventory audit: ok=True overbooked_sections=0 confirmed=2769
+== exp1-local-n1-r100-t2
+  admitted 18156  throughput 50.0/s  per node {'c50d5f77b423': 18156}
+  wait  ms  p50 92132.9  p95 154334.0  p99 161679.5
+  total ms  p50 92134.0  p95 154334.8  p99 161680.8
+  fairness  drift mean 0.00  p95 0  max 0  out-of-order pairs 0 (tau distance 0.00000)
+  results   SUCCESS 2770  FULL 15386  FAILED 0  mean attempts 1.00
+appended 1 row(s) to results/summary-exp1-full.csv
+### exp1-local-n1-r100-t3  (admit-rate 50/s per node, 5m)
+sent 30077 arrivals in 5m0.017s (100.3/s); waiting for answers...
+results: map[FULL:4256 HTTP_ERROR:3682 SUCCESS:1742 WAITING:20397]
+client latency ms: p50=60002.6 p95=60006.1 p99=60008.4 max=60017.6
+  inventory audit: ok=True overbooked_sections=0 confirmed=2791
+== exp1-local-n1-r100-t3
+  admitted 18162  throughput 50.0/s  per node {'c50d5f77b423': 18162}
+  wait  ms  p50 91829.3  p95 153617.8  p99 160686.7
+  total ms  p50 91830.3  p95 153619.7  p99 160687.9
+  fairness  drift mean 0.00  p95 0  max 0  out-of-order pairs 0 (tau distance 0.00000)
+  results   SUCCESS 2791  FULL 15371  FAILED 0  mean attempts 1.00
+appended 1 row(s) to results/summary-exp1-full.csv
+### exp1-local-n1-r200-t1  (admit-rate 50/s per node, 5m)
+sent 60134 arrivals in 5m0.003s (200.4/s); waiting for answers...
+results: map[FULL:2614 HTTP_ERROR:31637 SUCCESS:1398 WAITING:24485]
+client latency ms: p50=4.8 p95=60005.0 p99=60007.5 max=60102.3
+  inventory audit: ok=True overbooked_sections=0 confirmed=2798
+== exp1-local-n1-r200-t1
+  admitted 18157  throughput 50.0/s  per node {'c50d5f77b423': 18157}
+  wait  ms  p50 102053.7  p95 186013.4  p99 186036.6
+  total ms  p50 102055.4  p95 186015.2  p99 186038.1
+  fairness  drift mean 0.00  p95 0  max 0  out-of-order pairs 0 (tau distance 0.00000)
+  results   SUCCESS 2799  FULL 15358  FAILED 0  mean attempts 1.00
+appended 1 row(s) to results/summary-exp1-full.csv
+### exp1-local-n1-r200-t2  (admit-rate 50/s per node, 5m)
+sent 59614 arrivals in 5m0.001s (198.7/s); waiting for answers...
+results: map[FULL:2648 HTTP_ERROR:31118 SUCCESS:1383 WAITING:24465]
+client latency ms: p50=5.0 p95=60005.1 p99=60007.5 max=60023.3
+  inventory audit: ok=True overbooked_sections=0 confirmed=2790
+== exp1-local-n1-r200-t2
+  admitted 18159  throughput 50.0/s  per node {'c50d5f77b423': 18159}
+  wait  ms  p50 101998.5  p95 185964.0  p99 185987.2
+  total ms  p50 102000.0  p95 185965.3  p99 185988.5
+  fairness  drift mean 0.00  p95 0  max 0  out-of-order pairs 0 (tau distance 0.00000)
+  results   SUCCESS 2790  FULL 15369  FAILED 0  mean attempts 1.00
+appended 1 row(s) to results/summary-exp1-full.csv
+### exp1-local-n1-r200-t3  (admit-rate 50/s per node, 5m)
+sent 59691 arrivals in 5m0.015s (199.0/s); waiting for answers...
+results: map[FULL:2625 HTTP_ERROR:31193 SUCCESS:1403 WAITING:24470]
+client latency ms: p50=5.1 p95=60005.0 p99=60007.5 max=60040.6
+  inventory audit: ok=True overbooked_sections=0 confirmed=2768
+== exp1-local-n1-r200-t3
+  admitted 18160  throughput 50.0/s  per node {'c50d5f77b423': 18160}
+  wait  ms  p50 101998.4  p95 185971.7  p99 185994.1
+  total ms  p50 101999.9  p95 185972.9  p99 185995.3
+  fairness  drift mean 0.00  p95 0  max 0  out-of-order pairs 0 (tau distance 0.00000)
+  results   SUCCESS 2769  FULL 15391  FAILED 0  mean attempts 1.00
+appended 1 row(s) to results/summary-exp1-full.csv
+### exp1-local-n2-r50-t1  (admit-rate 50/s per node, 5m)
+sent 15103 arrivals in 5m0.025s (50.3/s); waiting for answers...
+results: map[FULL:12456 SUCCESS:2647]
+client latency ms: p50=19.4 p95=57.7 p99=89.8 max=265.5
+  inventory audit: ok=True overbooked_sections=0 confirmed=2647
+== exp1-local-n2-r50-t1
+  admitted 15103  throughput 50.3/s  per node {'06fc4c31f74e': 7626, 'c50d5f77b423': 7477}
+  wait  ms  p50 16.4  p95 54.6  p99 85.2
+  total ms  p50 17.5  p95 55.8  p99 86.5
+  fairness  drift mean 0.48  p95 2  max 8  out-of-order pairs 3607 (tau distance 0.00003)
+  results   SUCCESS 2647  FULL 12456  FAILED 0  mean attempts 1.00
+appended 1 row(s) to results/summary-exp1-full.csv
+### exp1-local-n2-r50-t2  (admit-rate 50/s per node, 5m)
+sent 15069 arrivals in 5m0.022s (50.2/s); waiting for answers...
+results: map[FULL:12406 SUCCESS:2663]
+client latency ms: p50=19.5 p95=58.1 p99=87.6 max=168.8
+  inventory audit: ok=True overbooked_sections=0 confirmed=2663
+== exp1-local-n2-r50-t2
+  admitted 15069  throughput 50.2/s  per node {'06fc4c31f74e': 7642, 'c50d5f77b423': 7427}
+  wait  ms  p50 16.5  p95 55.1  p99 84.1
+  total ms  p50 17.7  p95 56.3  p99 85.3
+  fairness  drift mean 0.49  p95 2  max 8  out-of-order pairs 3683 (tau distance 0.00003)
+  results   SUCCESS 2663  FULL 12406  FAILED 0  mean attempts 1.00
+appended 1 row(s) to results/summary-exp1-full.csv
+### exp1-local-n2-r50-t3  (admit-rate 50/s per node, 5m)
+sent 15075 arrivals in 5m0.093s (50.2/s); waiting for answers...
+results: map[FULL:12386 SUCCESS:2689]
+client latency ms: p50=18.9 p95=55.5 p99=84.1 max=189.6
+  inventory audit: ok=True overbooked_sections=0 confirmed=2689
+== exp1-local-n2-r50-t3
+  admitted 15075  throughput 50.2/s  per node {'06fc4c31f74e': 7569, 'c50d5f77b423': 7506}
+  wait  ms  p50 16.0  p95 52.5  p99 80.7
+  total ms  p50 17.0  p95 53.6  p99 81.9
+  fairness  drift mean 0.47  p95 2  max 8  out-of-order pairs 3531 (tau distance 0.00003)
+  results   SUCCESS 2689  FULL 12386  FAILED 0  mean attempts 1.00
+appended 1 row(s) to results/summary-exp1-full.csv
+### exp1-local-n2-r100-t1  (admit-rate 50/s per node, 5m)
+sent 29845 arrivals in 5m0.019s (99.5/s); waiting for answers...
+results: map[FULL:26847 SUCCESS:2998]
+client latency ms: p50=517.6 p95=1534.3 p99=1850.3 max=2074.0
+  inventory audit: ok=True overbooked_sections=0 confirmed=2998
+== exp1-local-n2-r100-t1
+  admitted 29845  throughput 99.0/s  per node {'06fc4c31f74e': 14865, 'c50d5f77b423': 14980}
+  wait  ms  p50 514.7  p95 1531.6  p99 1847.7
+  total ms  p50 515.9  p95 1532.8  p99 1848.6
+  fairness  drift mean 28.31  p95 70  max 92  out-of-order pairs 422454 (tau distance 0.00095)
+  results   SUCCESS 2998  FULL 26847  FAILED 0  mean attempts 1.00
+appended 1 row(s) to results/summary-exp1-full.csv
+### exp1-local-n2-r100-t2  (admit-rate 50/s per node, 5m)
+sent 29875 arrivals in 5m0.003s (99.6/s); waiting for answers...
+results: map[FULL:26878 SUCCESS:2997]
+client latency ms: p50=803.4 p95=2552.1 p99=2855.8 max=3141.8
+  inventory audit: ok=True overbooked_sections=0 confirmed=2997
+== exp1-local-n2-r100-t2
+  admitted 29875  throughput 99.4/s  per node {'06fc4c31f74e': 14845, 'c50d5f77b423': 15030}
+  wait  ms  p50 800.2  p95 2549.2  p99 2853.6
+  total ms  p50 801.3  p95 2550.1  p99 2854.5
+  fairness  drift mean 51.81  p95 112  max 129  out-of-order pairs 773888 (tau distance 0.00173)
+  results   SUCCESS 2997  FULL 26878  FAILED 0  mean attempts 1.00
+appended 1 row(s) to results/summary-exp1-full.csv
+### exp1-local-n2-r100-t3  (admit-rate 50/s per node, 5m)
+sent 29836 arrivals in 5m0.019s (99.4/s); waiting for answers...
+results: map[FULL:26849 SUCCESS:2987]
+client latency ms: p50=1126.3 p95=2215.4 p99=2454.9 max=2616.2
+  inventory audit: ok=True overbooked_sections=0 confirmed=2987
+== exp1-local-n2-r100-t3
+  admitted 29836  throughput 99.4/s  per node {'06fc4c31f74e': 14877, 'c50d5f77b423': 14959}
+  wait  ms  p50 1123.5  p95 2212.3  p99 2452.2
+  total ms  p50 1124.5  p95 2213.4  p99 2453.3
+  fairness  drift mean 37.27  p95 84  max 116  out-of-order pairs 555968 (tau distance 0.00125)
+  results   SUCCESS 2987  FULL 26849  FAILED 0  mean attempts 1.00
+appended 1 row(s) to results/summary-exp1-full.csv
+### exp1-local-n2-r200-t1  (admit-rate 50/s per node, 5m)
+sent 60429 arrivals in 5m0.014s (201.4/s); waiting for answers...
+results: map[FULL:32096 HTTP_ERROR:25333 SUCCESS:3000]
+client latency ms: p50=23762.6 p95=52006.6 p99=52287.0 max=52619.8
+  inventory audit: ok=True overbooked_sections=0 confirmed=3000
+== exp1-local-n2-r200-t1
+  admitted 35096  throughput 99.5/s  per node {'06fc4c31f74e': 17628, 'c50d5f77b423': 17468}
+  wait  ms  p50 50338.9  p95 52172.7  p99 52371.8
+  total ms  p50 50340.2  p95 52174.0  p99 52372.9
+  fairness  drift mean 59.76  p95 124  max 162  out-of-order pairs 1048689 (tau distance 0.00170)
+  results   SUCCESS 3000  FULL 32096  FAILED 0  mean attempts 1.00
+appended 1 row(s) to results/summary-exp1-full.csv
+### exp1-local-n2-r200-t2  (admit-rate 50/s per node, 5m)
+sent 59968 arrivals in 5m0.009s (199.9/s); waiting for answers...
+results: map[FULL:32099 HTTP_ERROR:24869 SUCCESS:3000]
+client latency ms: p50=26125.6 p95=52626.9 p99=52937.0 max=53232.5
+  inventory audit: ok=True overbooked_sections=0 confirmed=3000
+== exp1-local-n2-r200-t2
+  admitted 35099  throughput 99.6/s  per node {'06fc4c31f74e': 17477, 'c50d5f77b423': 17622}
+  wait  ms  p50 49837.8  p95 52756.3  p99 52988.3
+  total ms  p50 49839.0  p95 52757.3  p99 52989.5
+  fairness  drift mean 97.26  p95 189  max 223  out-of-order pairs 1706905 (tau distance 0.00277)
+  results   SUCCESS 3000  FULL 32099  FAILED 0  mean attempts 1.00
+appended 1 row(s) to results/summary-exp1-full.csv
+### exp1-local-n2-r200-t3  (admit-rate 50/s per node, 5m)
+sent 60041 arrivals in 5m0s (200.1/s); waiting for answers...
+results: map[FULL:32098 HTTP_ERROR:24948 SUCCESS:2995]
+client latency ms: p50=25003.0 p95=51773.6 p99=51960.8 max=52207.7
+  inventory audit: ok=True overbooked_sections=0 confirmed=2995
+== exp1-local-n2-r200-t3
+  admitted 35093  throughput 99.9/s  per node {'06fc4c31f74e': 17524, 'c50d5f77b423': 17569}
+  wait  ms  p50 50567.1  p95 51841.9  p99 52018.2
+  total ms  p50 50568.3  p95 51843.0  p99 52019.4
+  fairness  drift mean 51.57  p95 98  max 122  out-of-order pairs 904834 (tau distance 0.00147)
+  results   SUCCESS 2995  FULL 32098  FAILED 0  mean attempts 1.00
+appended 1 row(s) to results/summary-exp1-full.csv
+### exp1-local-n4-r50-t1  (admit-rate 50/s per node, 5m)
+sent 14958 arrivals in 5m0.003s (49.9/s); waiting for answers...
+results: map[FULL:12335 SUCCESS:2623]
+client latency ms: p50=11.1 p95=33.8 p99=46.6 max=84.9
+  inventory audit: ok=True overbooked_sections=0 confirmed=2623
+== exp1-local-n4-r50-t1
+  admitted 14958  throughput 49.9/s  per node {'06fc4c31f74e': 3716, 'c50d5f77b423': 3634, 'cc5b7a4404dd': 3839, 'f0c77719fc0a': 3769}
+  wait  ms  p50 8.0  p95 30.6  p99 43.4
+  total ms  p50 9.1  p95 31.8  p99 44.6
+  fairness  drift mean 0.43  p95 2  max 5  out-of-order pairs 3308 (tau distance 0.00003)
+  results   SUCCESS 2623  FULL 12335  FAILED 0  mean attempts 1.00
+appended 1 row(s) to results/summary-exp1-full.csv
+### exp1-local-n4-r50-t2  (admit-rate 50/s per node, 5m)
+sent 14737 arrivals in 5m0.024s (49.1/s); waiting for answers...
+results: map[FULL:12134 SUCCESS:2603]
+client latency ms: p50=10.6 p95=33.3 p99=46.2 max=90.1
+  inventory audit: ok=True overbooked_sections=0 confirmed=2603
+== exp1-local-n4-r50-t2
+  admitted 14737  throughput 49.1/s  per node {'06fc4c31f74e': 3692, 'c50d5f77b423': 3684, 'cc5b7a4404dd': 3700, 'f0c77719fc0a': 3661}
+  wait  ms  p50 7.6  p95 30.3  p99 42.9
+  total ms  p50 8.7  p95 31.4  p99 44.0
+  fairness  drift mean 0.40  p95 2  max 5  out-of-order pairs 3032 (tau distance 0.00003)
+  results   SUCCESS 2603  FULL 12134  FAILED 0  mean attempts 1.00
+appended 1 row(s) to results/summary-exp1-full.csv
+### exp1-local-n4-r50-t3  (admit-rate 50/s per node, 5m)
+sent 15018 arrivals in 5m0.028s (50.1/s); waiting for answers...
+results: map[FULL:12363 SUCCESS:2655]
+client latency ms: p50=10.9 p95=33.7 p99=45.9 max=187.2
+  inventory audit: ok=True overbooked_sections=0 confirmed=2655
+== exp1-local-n4-r50-t3
+  admitted 15018  throughput 50.1/s  per node {'06fc4c31f74e': 3720, 'c50d5f77b423': 3685, 'cc5b7a4404dd': 3852, 'f0c77719fc0a': 3761}
+  wait  ms  p50 7.7  p95 30.5  p99 42.6
+  total ms  p50 8.8  p95 31.7  p99 43.7
+  fairness  drift mean 0.42  p95 2  max 6  out-of-order pairs 3255 (tau distance 0.00003)
+  results   SUCCESS 2655  FULL 12363  FAILED 0  mean attempts 1.00
+appended 1 row(s) to results/summary-exp1-full.csv
+### exp1-local-n4-r100-t1  (admit-rate 50/s per node, 5m)
+sent 30038 arrivals in 5m0.017s (100.1/s); waiting for answers...
+results: map[FULL:27051 SUCCESS:2987]
+client latency ms: p50=18.1 p95=54.6 p99=79.8 max=153.7
+  inventory audit: ok=True overbooked_sections=0 confirmed=2987
+== exp1-local-n4-r100-t1
+  admitted 30038  throughput 100.1/s  per node {'06fc4c31f74e': 7490, 'c50d5f77b423': 7452, 'cc5b7a4404dd': 7563, 'f0c77719fc0a': 7533}
+  wait  ms  p50 15.3  p95 51.8  p99 77.1
+  total ms  p50 16.3  p95 52.8  p99 78.1
+  fairness  drift mean 1.21  p95 4  max 14  out-of-order pairs 20034 (tau distance 0.00004)
+  results   SUCCESS 2987  FULL 27051  FAILED 0  mean attempts 1.00
+appended 1 row(s) to results/summary-exp1-full.csv
+### exp1-local-n4-r100-t2  (admit-rate 50/s per node, 5m)
+sent 30056 arrivals in 5m0.01s (100.2/s); waiting for answers...
+results: map[FULL:27067 SUCCESS:2989]
+client latency ms: p50=18.1 p95=54.3 p99=80.3 max=150.6
+  inventory audit: ok=True overbooked_sections=0 confirmed=2989
+== exp1-local-n4-r100-t2
+  admitted 30056  throughput 100.2/s  per node {'06fc4c31f74e': 7550, 'c50d5f77b423': 7452, 'cc5b7a4404dd': 7619, 'f0c77719fc0a': 7435}
+  wait  ms  p50 15.2  p95 51.5  p99 77.4
+  total ms  p50 16.2  p95 52.5  p99 78.6
+  fairness  drift mean 1.22  p95 4  max 12  out-of-order pairs 20056 (tau distance 0.00004)
+  results   SUCCESS 2989  FULL 27067  FAILED 0  mean attempts 1.00
+appended 1 row(s) to results/summary-exp1-full.csv
+### exp1-local-n4-r100-t3  (admit-rate 50/s per node, 5m)
+sent 29958 arrivals in 5m0s (99.9/s); waiting for answers...
+results: map[FULL:26963 SUCCESS:2995]
+client latency ms: p50=18.0 p95=53.2 p99=78.3 max=145.0
+  inventory audit: ok=True overbooked_sections=0 confirmed=2995
+== exp1-local-n4-r100-t3
+  admitted 29958  throughput 99.9/s  per node {'06fc4c31f74e': 7414, 'c50d5f77b423': 7553, 'cc5b7a4404dd': 7535, 'f0c77719fc0a': 7456}
+  wait  ms  p50 15.2  p95 50.4  p99 75.6
+  total ms  p50 16.2  p95 51.5  p99 76.5
+  fairness  drift mean 1.19  p95 4  max 12  out-of-order pairs 19626 (tau distance 0.00004)
+  results   SUCCESS 2995  FULL 26963  FAILED 0  mean attempts 1.00
+appended 1 row(s) to results/summary-exp1-full.csv
+### exp1-local-n4-r200-t1  (admit-rate 50/s per node, 5m)
+sent 59932 arrivals in 5m0.003s (199.8/s); waiting for answers...
+results: map[FULL:56932 SUCCESS:3000]
+client latency ms: p50=865.0 p95=4280.3 p99=4699.0 max=4890.7
+  inventory audit: ok=True overbooked_sections=0 confirmed=3000
+== exp1-local-n4-r200-t1
+  admitted 59932  throughput 196.8/s  per node {'06fc4c31f74e': 14841, 'c50d5f77b423': 15028, 'cc5b7a4404dd': 15198, 'f0c77719fc0a': 14865}
+  wait  ms  p50 862.6  p95 4277.5  p99 4695.7
+  total ms  p50 863.3  p95 4278.3  p99 4697.2
+  fairness  drift mean 157.60  p95 492  max 647  out-of-order pairs 5712955 (tau distance 0.00318)
+  results   SUCCESS 3000  FULL 56932  FAILED 0  mean attempts 1.00
+appended 1 row(s) to results/summary-exp1-full.csv
+### exp1-local-n4-r200-t2  (admit-rate 50/s per node, 5m)
+sent 59730 arrivals in 5m0.002s (199.1/s); waiting for answers...
+results: map[FULL:56730 SUCCESS:3000]
+client latency ms: p50=640.5 p95=2883.9 p99=3369.5 max=3787.5
+  inventory audit: ok=True overbooked_sections=0 confirmed=3000
+== exp1-local-n4-r200-t2
+  admitted 59730  throughput 197.0/s  per node {'06fc4c31f74e': 14929, 'c50d5f77b423': 14835, 'cc5b7a4404dd': 15157, 'f0c77719fc0a': 14809}
+  wait  ms  p50 637.8  p95 2881.1  p99 3366.7
+  total ms  p50 638.7  p95 2882.2  p99 3367.7
+  fairness  drift mean 115.59  p95 358  max 518  out-of-order pairs 4066816 (tau distance 0.00228)
+  results   SUCCESS 3000  FULL 56730  FAILED 0  mean attempts 1.00
+appended 1 row(s) to results/summary-exp1-full.csv
+### exp1-local-n4-r200-t3  (admit-rate 50/s per node, 5m)
+sent 60269 arrivals in 5m0.002s (200.9/s); waiting for answers...
+results: map[FULL:57269 SUCCESS:3000]
+client latency ms: p50=1091.2 p95=3611.1 p99=5056.8 max=5562.8
+  inventory audit: ok=True overbooked_sections=0 confirmed=3000
+== exp1-local-n4-r200-t3
+  admitted 60269  throughput 197.4/s  per node {'06fc4c31f74e': 14998, 'c50d5f77b423': 14994, 'cc5b7a4404dd': 15225, 'f0c77719fc0a': 15052}
+  wait  ms  p50 1088.5  p95 3607.9  p99 5053.1
+  total ms  p50 1089.4  p95 3609.1  p99 5053.9
+  fairness  drift mean 119.55  p95 296  max 558  out-of-order pairs 4359063 (tau distance 0.00240)
+  results   SUCCESS 3000  FULL 57269  FAILED 0  mean attempts 1.00
+appended 1 row(s) to results/summary-exp1-full.csv
+summary: results/summary-exp1-full.csv
