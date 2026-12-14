@@ -1,0 +1,29 @@
+global:
+  scrape_interval: 5s
+  evaluation_interval: 5s
+
+scrape_configs:
+  - job_name: containers
+    metrics_path: /containers
+    static_configs:
+      - targets: ["lb:8085"]
+  - job_name: waiting-room
+    dns_sd_configs:
+      - names: [waiting-room]
+        type: A
+        port: 8090
+        refresh_interval: 5s
+  - job_name: nginx
+    static_configs:
+      - targets: ["nginx-exporter:9113"]
+  - job_name: redis
+    static_configs:
+      - targets: ["redis-exporter:9121"]
+  - job_name: inventory-router
+    static_configs:
+      - targets: ["inventory-router:8081"]
+  - job_name: inventory-shards
+    file_sd_configs:
+      - files: ["/etc/prometheus/extra-*.json"]
+    static_configs:
+      - targets: ["inventory-shard0:8082", "inventory-shard1:8083"]

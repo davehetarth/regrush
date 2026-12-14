@@ -1,0 +1,22 @@
+[
+  {
+    "shard": 0,
+    "killed": "inventory-shard0",
+    "start": 1797201103.470725,
+    "end": 1797201112.9300296,
+    "before": "n0",
+    "replacement": "n2",
+    "restored": "n2",
+    "bookings": 170
+  },
+  {
+    "shard": 1,
+    "killed": "inventory-shard1-b",
+    "start": 1797201112.9510481,
+    "end": 1797201122.5430028,
+    "before": "n1",
+    "replacement": "n2",
+    "restored": "n2",
+    "bookings": 300
+  }
+]
