@@ -1,0 +1,10 @@
+snapshot,confirmed,C000,C001,audit_ok,overbooked_sections
+baseline,40,20,20,True,0
+shard0-after-election,160,80,80,True,0
+shard0-after-replay,160,80,80,True,0
+shard0-degraded,170,85,85,True,0
+shard0-restored-audit,170,85,85,True,0
+shard1-after-election,290,145,145,True,0
+shard1-after-replay,290,145,145,True,0
+shard1-degraded,300,150,150,True,0
+shard1-restored-audit,300,150,150,True,0

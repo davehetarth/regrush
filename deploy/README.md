@@ -6,7 +6,12 @@ Compose project uses some of the same host ports.
 
 Clients enter through nginx on port 8080. Each waiting room uses the same Redis
 and calls the inventory router, which sends even and odd courses to separate
-shards. Redis and inventory are ephemeral. This configuration does not run Raft.
+shards. Redis and inventory are ephemeral. The base stack runs without Raft.
+
+For [saturation testing](SATURATION.md) or [replicated deployment and failover](RAFT.md),
+follow the linked guides from the repository root. Both checks use the same
+loopback ports, so run them separately. See [deployment results](../docs/deployment/README.md)
+for measurements and limitations.
 
 ```powershell
 docker compose up -d --build --wait --scale waiting-room=1
@@ -152,7 +157,8 @@ docker compose up -d --wait --scale waiting-room=4
 ```
 
 Both shards must use the same strategy. Inventory state is held in memory and is
-lost when a shard restarts; this stack does not provide Raft or durability.
+lost when an unreplicated shard restarts. The optional Raft overlay tolerates
+one failed replica per shard while the other two retain their state.
 `/audit` checks current inventory and cannot detect bookings lost on restart.
 
 Stop the stack with `docker compose down`. Prometheus and Grafana retain data in
