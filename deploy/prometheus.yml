@@ -23,5 +23,7 @@ scrape_configs:
     static_configs:
       - targets: ["inventory-router:8081"]
   - job_name: inventory-shards
+    file_sd_configs:
+      - files: ["/etc/prometheus/extra-*.json"]
     static_configs:
       - targets: ["inventory-shard0:8082", "inventory-shard1:8083"]

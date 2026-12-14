@@ -1,0 +1,10 @@
+[
+  {
+    "targets": [
+      "inventory-shard0-b:8082",
+      "inventory-shard0-c:8082",
+      "inventory-shard1-b:8083",
+      "inventory-shard1-c:8083"
+    ]
+  }
+]

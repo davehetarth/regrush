@@ -1,0 +1,78 @@
+# Optional overlay. One independent Raft group per inventory shard.
+services:
+  inventory-shard0:
+    build: ../inventory
+    command:
+      - -shard-id=0
+      - -num-shards=2
+      - -port=8082
+      - -capacity=${INV_CAPACITY:-30}
+      - -raft-id=n0
+      - -raft-addr=inventory-shard0:9100
+      - -raft-peers=n0=inventory-shard0:9100,n1=inventory-shard0-b:9100,n2=inventory-shard0-c:9100
+      - -raft-timeout=${RAFT_TIMEOUT:-500ms}
+  inventory-shard0-b:
+    build: ../inventory
+    command:
+      - -shard-id=0
+      - -num-shards=2
+      - -port=8082
+      - -capacity=${INV_CAPACITY:-30}
+      - -raft-id=n1
+      - -raft-addr=inventory-shard0-b:9100
+      - -raft-peers=n0=inventory-shard0:9100,n1=inventory-shard0-b:9100,n2=inventory-shard0-c:9100
+      - -raft-timeout=${RAFT_TIMEOUT:-500ms}
+  inventory-shard0-c:
+    build: ../inventory
+    command:
+      - -shard-id=0
+      - -num-shards=2
+      - -port=8082
+      - -capacity=${INV_CAPACITY:-30}
+      - -raft-id=n2
+      - -raft-addr=inventory-shard0-c:9100
+      - -raft-peers=n0=inventory-shard0:9100,n1=inventory-shard0-b:9100,n2=inventory-shard0-c:9100
+      - -raft-timeout=${RAFT_TIMEOUT:-500ms}
+  inventory-shard1:
+    build: ../inventory
+    command:
+      - -shard-id=1
+      - -num-shards=2
+      - -port=8083
+      - -capacity=${INV_CAPACITY:-30}
+      - -raft-id=n0
+      - -raft-addr=inventory-shard1:9100
+      - -raft-peers=n0=inventory-shard1:9100,n1=inventory-shard1-b:9100,n2=inventory-shard1-c:9100
+      - -raft-timeout=${RAFT_TIMEOUT:-500ms}
+  inventory-shard1-b:
+    build: ../inventory
+    command:
+      - -shard-id=1
+      - -num-shards=2
+      - -port=8083
+      - -capacity=${INV_CAPACITY:-30}
+      - -raft-id=n1
+      - -raft-addr=inventory-shard1-b:9100
+      - -raft-peers=n0=inventory-shard1:9100,n1=inventory-shard1-b:9100,n2=inventory-shard1-c:9100
+      - -raft-timeout=${RAFT_TIMEOUT:-500ms}
+  inventory-shard1-c:
+    build: ../inventory
+    command:
+      - -shard-id=1
+      - -num-shards=2
+      - -port=8083
+      - -capacity=${INV_CAPACITY:-30}
+      - -raft-id=n2
+      - -raft-addr=inventory-shard1-c:9100
+      - -raft-peers=n0=inventory-shard1:9100,n1=inventory-shard1-b:9100,n2=inventory-shard1-c:9100
+      - -raft-timeout=${RAFT_TIMEOUT:-500ms}
+  inventory-router:
+    command:
+      - -mode=router
+      - -port=8081
+      - -shard-urls=http://inventory-shard0:8082|http://inventory-shard0-b:8082|http://inventory-shard0-c:8082,http://inventory-shard1:8083|http://inventory-shard1-b:8083|http://inventory-shard1-c:8083
+    depends_on: [inventory-shard0-b, inventory-shard0-c, inventory-shard1-b, inventory-shard1-c]
+
+  prometheus:
+    volumes:
+      - ./raft-targets.json:/etc/prometheus/extra-raft.json:ro
