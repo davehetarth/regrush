@@ -1,6 +1,18 @@
-# Use with validate.py only. Ports are loopback-only and separate from the live stack.
+# Isolated validation and saturation tests. Ports are loopback-only.
 name: regrush-validation
 services:
+  lb:
+    volumes:
+      - ./validation-nginx.conf:/etc/nginx/conf.d/default.conf:ro
+  locust:
+    image: locustio/locust:2.48.0
+    profiles: [tools]
+    volumes:
+      - ../loadtest/locustfile.py:/mnt/locust/locustfile.py:ro
+      - ./sweep.py:/mnt/locust/sweep.py:ro
+      - ./.validation/locust:/mnt/output
+    working_dir: /mnt/locust
+    command: ["-f", "locustfile.py", "--headless", "-H", "http://lb", "--inventory", "http://inventory-router:8081", "-u", "200", "-r", "200", "-t", "30s"]
   grafana:
     environment:
       GF_AUTH_ANONYMOUS_ENABLED: "true"
